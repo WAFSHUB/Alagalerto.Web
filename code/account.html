@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - ALAGALERTO</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="account">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo" aria-label="ALAGALERTO home">
+                <img src="images/logo.jpg" alt="ALAGALERTO Logo" width="44" height="44">
+                <span class="logo-text">
+                    <span class="brand-name">ALAGALERTO</span>
+                    <span class="tagline">Animal Rescue and Reporting System</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-sub">
+                        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-track">Report Center <span class="caret" aria-hidden="true"></span></button>
+                        <ul class="sub-nav" id="sub-track">
+                            <li><a href="report.html">Report a Pet</a></li>
+                            <li><a href="track.html">Track a Report</a></li>
+                            <li><a href="compose.html">Send Email</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="account.html">Account <span class="nav-badge hidden" data-unread aria-label="unread messages"></span></a></li>
+                    <li class="hidden" data-staff><a href="admin.html">Dashboard</a></li>
+                </ul>
+                <div class="user-area" id="user-area">
+                    <a href="login.html" class="btn btn-secondary btn-sm" data-guest>Log in</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm" data-guest>Sign up</a>
+                    <div class="user-greeting hidden" data-auth>
+                        <a href="people.html" class="icon-link" aria-label="Find people" title="Find people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="icon-link-text">Find people</span></a>
+                        <a href="account.html" class="user-link">
+                            <span>Hi, <span data-user-first-name>there</span>!</span>
+                            <span class="avatar" data-user-initials aria-hidden="true"></span>
+                        </a>
+                        <button type="button" class="btn-link" data-logout>Log out</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page account-page">
+            <div class="container">
+                <div class="account-content">
+                    <div class="design-card profile-header">
+                        <div class="profile-main">
+                            <div class="avatar-editor">
+                                <button type="button" class="avatar-button" id="avatar-button" aria-label="Change profile picture">
+                                    <span class="profile-avatar" id="profile-avatar" data-user-initials></span>
+                                    <span class="avatar-camera" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+                                </button>
+                                <input type="file" id="avatar-input" class="visually-hidden-file" accept="image/jpeg,image/png,image/gif,image/webp" tabindex="-1" aria-hidden="true">
+                                <div class="avatar-actions">
+                                    <button type="button" class="btn-link" id="avatar-change">Change photo</button>
+                                    <button type="button" class="btn-link hidden" id="avatar-remove">Remove</button>
+                                </div>
+                            </div>
+                            <div class="profile-text">
+                                <h1 id="profile-name">Your Account</h1>
+                                <span class="role-pill" id="profile-role">Community Member</span>
+                                <p class="profile-place hidden" id="profile-place"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg><span id="profile-place-text"></span></p>
+                                <p class="profile-bio" id="profile-bio"></p>
+                            </div>
+                        </div>
+                        <div class="design-card profile-stats">
+                            <h2><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c3 0 6 4.5 6 7 0 2-1.5 3-3 3-1.2 0-2-.6-3-.6s-1.8.6-3 .6c-1.5 0-3-1-3-3 0-2.5 3-7 6-7z"/></svg>My Reports</h2>
+                            <div class="stat-row">
+                                <div><strong id="stat-total">0</strong><span>Filed</span></div>
+                                <div><strong id="stat-progress">0</strong><span>In Progress</span></div>
+                                <div><strong id="stat-resolved">0</strong><span>Resolved</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="account-alert" role="alert"></div>
+
+                    <div class="account-tabs" role="tablist" aria-label="Account sections">
+                        <button type="button" class="tab active" role="tab" id="tab-profile" data-tab="profile" aria-controls="profile-content" aria-selected="true">Profile</button>
+                        <button type="button" class="tab" role="tab" id="tab-inbox" data-tab="inbox" aria-controls="inbox-content" aria-selected="false">Inbox <span class="nav-badge hidden" data-unread></span></button>
+                        <button type="button" class="tab" role="tab" id="tab-pets" data-tab="pets" aria-controls="pets-content" aria-selected="false">My Pets</button>
+                        <button type="button" class="tab" role="tab" id="tab-reports" data-tab="reports" aria-controls="reports-content" aria-selected="false">My Reports</button>
+                        <button type="button" class="tab" role="tab" id="tab-settings" data-tab="settings" aria-controls="settings-content" aria-selected="false">Settings</button>
+                    </div>
+
+                    <!-- Profile -->
+                    <div id="profile-content" class="tab-content card active" role="tabpanel" aria-labelledby="tab-profile">
+                        <h3>Personal Information</h3>
+                        <form id="profile-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Full Name</label>
+                                    <input type="text" id="name" name="full_name" placeholder="Your full name" maxlength="100" autocomplete="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email <span id="verify-badge" class="verify-badge"></span></label>
+                                    <input type="email" id="email" name="email" readonly>
+                                    <small>Your login email can't be changed here.</small>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="label-optional">(optional)</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="+63 912 345 6789" maxlength="30" autocomplete="tel">
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address <span class="label-optional">(optional)</span></label>
+                                <textarea id="address" name="address" rows="3" placeholder="Your address" maxlength="300" autocomplete="street-address"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="save-profile">Save Profile</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Inbox -->
+                    <div id="inbox-content" class="tab-content card" role="tabpanel" aria-labelledby="tab-inbox">
+                        <div class="inbox-head">
+                            <h3>Inbox</h3>
+                            <button type="button" class="btn btn-secondary btn-sm" id="inbox-refresh">↻ Refresh</button>
+                        </div>
+                        <p class="text-muted">Confirmations and updates about your reports from the Alagalerto team.</p>
+                        <div class="inbox-list mt-2" id="inbox-list"></div>
+                    </div>
+
+                    <!-- Pets -->
+                    <div id="pets-content" class="tab-content card" role="tabpanel" aria-labelledby="tab-pets">
+                        <h3>My Pets</h3>
+                        <div class="pets-list" id="pets-list"></div>
+                        <button type="button" class="btn btn-primary" id="add-pet-btn" aria-expanded="false" aria-controls="add-pet-form">Add New Pet</button>
+
+                        <form id="add-pet-form" class="hidden mt-2" novalidate>
+                            <h4 class="mt-1">Add a pet</h4>
+                            <div class="form-row mt-1">
+                                <div class="form-group">
+                                    <label for="pet-name">Pet Name</label>
+                                    <input type="text" id="pet-name" name="name" maxlength="60" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pet-type">Type</label>
+                                    <select id="pet-type" name="animal_type" required>
+                                        <option value="">Select type</option>
+                                        <option value="dog">Dog</option>
+                                        <option value="cat">Cat</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="pet-age">Age</label>
+                                <select id="pet-age" name="animal_age" required>
+                                    <option value="">Select age</option>
+                                    <option value="young">Puppy / Kitten (under 1 year)</option>
+                                    <option value="adult">Adult (1-7 years)</option>
+                                    <option value="senior">Senior (7+ years)</option>
+                                    <option value="unknown">Not sure</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="pet-notes">Notes <span class="label-optional">(optional)</span></label>
+                                <textarea id="pet-notes" name="notes" rows="3" maxlength="500" placeholder="Breed, markings, vaccinations…"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Pet</button>
+                                <button type="button" class="btn btn-secondary" id="cancel-pet">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Reports -->
+                    <div id="reports-content" class="tab-content card" role="tabpanel" aria-labelledby="tab-reports">
+                        <h3>My Reports</h3>
+                        <div class="reports-list" id="reports-list"></div>
+                        <a href="report.html" class="btn btn-primary">Report a Pet</a>
+                    </div>
+
+                    <!-- Settings -->
+                    <div id="settings-content" class="tab-content card" role="tabpanel" aria-labelledby="tab-settings">
+                        <h3>Settings</h3>
+                        <p class="text-muted">Manage your preferences and account security.</p>
+
+                        <div class="settings-section mt-2" id="verify-section">
+                            <h4>Email verification</h4>
+                            <p id="verify-status" class="text-muted"></p>
+                            <button type="button" class="btn btn-secondary btn-sm mt-1 hidden" id="resend-verification">Resend verification email</button>
+                        </div>
+
+                        <div class="settings-section">
+                            <h4>Change Password</h4>
+                            <form id="password-form" novalidate>
+                                <div class="form-group">
+                                    <label for="current-password">Current password</label>
+                                    <input type="password" id="current-password" name="current_password" autocomplete="current-password" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="password">New password</label>
+                                        <input type="password" id="password" name="new_password" autocomplete="new-password" placeholder="At least 8 characters" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirm-password">Confirm new password</label>
+                                        <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="change-password">Save Changes</button>
+                            </form>
+                        </div>
+
+                        <div class="settings-section">
+                            <h4>Preferences</h4>
+                            <label class="checkbox">
+                                <input type="checkbox" id="newsletter">
+                                <span>Subscribe to our newsletter</span>
+                            </label>
+                            <label class="checkbox mt-1">
+                                <input type="checkbox" id="public-profile">
+                                <span>Show my profile in Find People <span class="label-optional">(name, photo, role, pets, posts and comments. Never your email, phone, address or pet notes.)</span></span>
+                            </label>
+                            <label class="checkbox mt-1">
+                                <input type="checkbox" id="show-reports">
+                                <span>Show my rescue reports on my profile <span class="label-optional">(type, situation, location, status and photo, as on Community Reports)</span></span>
+                            </label>
+                            <a href="people.html" class="btn-link" id="view-my-profile">See my public profile</a>
+                        </div>
+
+                        <div class="settings-section">
+                            <h4>Sessions</h4>
+                            <p class="text-muted">Signed in on a shared or lost device? Sign out everywhere.</p>
+                            <button type="button" class="btn btn-secondary btn-sm mt-1" id="logout-all">Log out of all devices</button>
+                        </div>
+
+                        <div class="settings-section danger-zone">
+                            <h4>Delete account</h4>
+                            <p class="text-muted">This permanently deletes your account, pets and email history. Reports you filed stay available for tracking but are no longer linked to you.</p>
+                            <form id="delete-form" class="mt-1" novalidate>
+                                <div class="form-group">
+                                    <label for="delete-password">Confirm with your password</label>
+                                    <input type="password" id="delete-password" name="password" autocomplete="current-password" required>
+                                </div>
+                                <button type="submit" class="btn btn-danger btn-sm">Delete my account</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-art">
+                <img src="images/about-pets.jpg" alt="" width="1100" height="647" loading="lazy">
+            </div>
+            <div class="footer-track">
+                <h3>TRACK A REPORT</h3>
+                <p>Enter your report number to see the latest updates</p>
+                <form class="track-form js-track-form" novalidate>
+                    <label for="footer-track-number" class="sr-only">Report number</label>
+                    <input type="text" id="footer-track-number" name="number" placeholder="e.g. AG-101726-25" autocomplete="off" required>
+                    <button type="submit" class="btn btn-primary">Track →</button>
+                </form>
+            </div>
+            <div class="contact-section">
+                <h3>CONTACT US</h3>
+                <ul class="contact-info">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span><span class="sr-only">Facebook:</span> Alagalerto PH</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg><span><span class="sr-only">Instagram:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg><span><span class="sr-only">Twitter:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><a href="mailto:alagalerto@gmail.com">alagalerto@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2026 ALAGALERTO · Alerta at Aksyon
+            <span class="photo-credit">Photos: Andrew S, engin akyurt &amp; Krista Mangulsone on <a href="https://unsplash.com/?utm_source=alagalerto&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

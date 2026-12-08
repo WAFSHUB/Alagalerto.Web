@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find People - ALAGALERTO</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="people">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo" aria-label="ALAGALERTO home">
+                <img src="images/logo.jpg" alt="ALAGALERTO Logo" width="44" height="44">
+                <span class="logo-text">
+                    <span class="brand-name">ALAGALERTO</span>
+                    <span class="tagline">Animal Rescue and Reporting System</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-sub">
+                        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-track">Report Center <span class="caret" aria-hidden="true"></span></button>
+                        <ul class="sub-nav" id="sub-track">
+                            <li><a href="report.html">Report a Pet</a></li>
+                            <li><a href="track.html">Track a Report</a></li>
+                            <li><a href="compose.html">Send Email</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="account.html">Account <span class="nav-badge hidden" data-unread aria-label="unread messages"></span></a></li>
+                    <li class="hidden" data-staff><a href="admin.html">Dashboard</a></li>
+                </ul>
+                <div class="user-area" id="user-area">
+                    <a href="login.html" class="btn btn-secondary btn-sm" data-guest>Log in</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm" data-guest>Sign up</a>
+                    <div class="user-greeting hidden" data-auth>
+                        <a href="people.html" class="icon-link" aria-label="Find people" title="Find people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="icon-link-text">Find people</span></a>
+                        <a href="account.html" class="user-link">
+                            <span>Hi, <span data-user-first-name>there</span>!</span>
+                            <span class="avatar" data-user-initials aria-hidden="true"></span>
+                        </a>
+                        <button type="button" class="btn-link" data-logout>Log out</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page people-page">
+            <div class="container">
+                <!-- search view -->
+                <div id="people-search-view">
+                    <div class="community-head">
+                        <div class="page-heading">
+                            <a href="index.html" class="back-circle" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+                            <h1>Find People</h1>
+                        </div>
+                        <form id="people-form" class="community-tools" role="search" novalidate>
+                            <div class="search-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                                <label for="people-q" class="sr-only">Search people by name</label>
+                                <input type="search" id="people-q" name="q" placeholder="Search by name…" autocomplete="off" maxlength="60">
+                            </div>
+                            <button type="submit" class="sr-only">Search</button>
+                        </form>
+                    </div>
+                    <p class="text-muted people-hint" id="people-status" aria-live="polite">Search for volunteers, rescuers and other members by name.</p>
+                    <div class="people-grid" id="people-grid"></div>
+                    <div class="pager hidden" id="people-pager">
+                        <button type="button" class="btn btn-secondary btn-sm" id="people-prev">← Previous</button>
+                        <span class="pager-info" id="people-info"></span>
+                        <button type="button" class="btn btn-secondary btn-sm" id="people-next">Next →</button>
+                    </div>
+                </div>
+
+                <!-- profile view -->
+                <div class="hidden" id="person-view" tabindex="-1">
+                    <div class="page-heading person-back">
+                        <a href="people.html" class="back-circle" id="person-back" aria-label="Back to search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+                        <span class="text-muted">Back to search</span>
+                    </div>
+                    <div class="design-card profile-header person-header">
+                        <div class="profile-main">
+                            <span class="profile-avatar" id="person-avatar" aria-hidden="true"></span>
+                            <div class="profile-text">
+                                <h1 id="person-name"></h1>
+                                <span class="role-pill" id="person-role"></span>
+                                <p class="profile-bio" id="person-since"></p>
+                                <p class="person-private hidden" id="person-private">Your profile is hidden from search. Only you and the team can see this page. <a href="account.html#settings">Change in Settings</a></p>
+                            </div>
+                        </div>
+                        <div class="design-card profile-stats">
+                            <h2><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c3 0 6 4.5 6 7 0 2-1.5 3-3 3-1.2 0-2-.6-3-.6s-1.8.6-3 .6c-1.5 0-3-1-3-3 0-2.5 3-7 6-7z"/></svg>Community activity</h2>
+                            <div class="stat-row stat-row-4">
+                                <div><strong id="person-pet-count">0</strong><span>Pets</span></div>
+                                <div><strong id="person-post-count">0</strong><span>Posts</span></div>
+                                <div><strong id="person-comments">0</strong><span>Comments</span></div>
+                                <div><strong id="person-reactions">0</strong><span>Reactions</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="design-card person-activity">
+                        <h2 id="person-pets-title">Pets</h2>
+                        <div class="person-pets" id="person-pets"></div>
+                    </div>
+                    <div class="design-card person-activity">
+                        <h2 id="person-posts-title">Posts</h2>
+                        <p class="person-private hidden" id="person-reports-hidden">Your rescue reports are hidden from other people. <a href="account.html#settings">Change in Settings</a></p>
+                        <div class="community-grid person-posts" id="person-posts"></div>
+                    </div>
+                    <div class="design-card person-activity">
+                        <h2>Recent comments</h2>
+                        <ul class="person-comments" id="person-recent"></ul>
+                    </div>
+                </div>
+
+                <div id="people-error" class="alert alert-error hidden" role="alert"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-art">
+                <img src="images/about-pets.jpg" alt="" width="1100" height="647" loading="lazy">
+            </div>
+            <div class="footer-track">
+                <h3>TRACK A REPORT</h3>
+                <p>Enter your report number to see the latest updates</p>
+                <form class="track-form js-track-form" novalidate>
+                    <label for="footer-track-number" class="sr-only">Report number</label>
+                    <input type="text" id="footer-track-number" name="number" placeholder="e.g. AG-101726-25" autocomplete="off" required>
+                    <button type="submit" class="btn btn-primary">Track →</button>
+                </form>
+            </div>
+            <div class="contact-section">
+                <h3>CONTACT US</h3>
+                <ul class="contact-info">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span><span class="sr-only">Facebook:</span> Alagalerto PH</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg><span><span class="sr-only">Instagram:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg><span><span class="sr-only">Twitter:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><a href="mailto:alagalerto@gmail.com">alagalerto@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2026 ALAGALERTO · Alerta at Aksyon
+            <span class="photo-credit">Photos: Andrew S, engin akyurt &amp; Krista Mangulsone on <a href="https://unsplash.com/?utm_source=alagalerto&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

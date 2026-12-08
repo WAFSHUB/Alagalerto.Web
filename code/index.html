@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ALAGALERTO - a community-powered animal reporting and rescue platform.">
+    <title>ALAGALERTO - Animal Rescue and Reporting System</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo" aria-label="ALAGALERTO home">
+                <img src="images/logo.jpg" alt="ALAGALERTO Logo" width="44" height="44">
+                <span class="logo-text">
+                    <span class="brand-name">ALAGALERTO</span>
+                    <span class="tagline">Animal Rescue and Reporting System</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-sub">
+                        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-track">Report Center <span class="caret" aria-hidden="true"></span></button>
+                        <ul class="sub-nav" id="sub-track">
+                            <li><a href="report.html">Report a Pet</a></li>
+                            <li><a href="track.html">Track a Report</a></li>
+                            <li><a href="compose.html">Send Email</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="account.html">Account <span class="nav-badge hidden" data-unread aria-label="unread messages"></span></a></li>
+                    <li class="hidden" data-staff><a href="admin.html">Dashboard</a></li>
+                </ul>
+                <div class="user-area" id="user-area">
+                    <a href="login.html" class="btn btn-secondary btn-sm" data-guest>Log in</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm" data-guest>Sign up</a>
+                    <div class="user-greeting hidden" data-auth>
+                        <a href="people.html" class="icon-link" aria-label="Find people" title="Find people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="icon-link-text">Find people</span></a>
+                        <a href="account.html" class="user-link">
+                            <span>Hi, <span data-user-first-name>there</span>!</span>
+                            <span class="avatar" data-user-initials aria-hidden="true"></span>
+                        </a>
+                        <button type="button" class="btn-link" data-logout>Log out</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Home Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <svg class="paw-trail" viewBox="0 0 80 190" aria-hidden="true"><defs><g id="paw"><circle cx="-5" cy="-5" r="2.4"/><circle cx="0" cy="-7.5" r="2.4"/><circle cx="5" cy="-5" r="2.4"/><ellipse cx="0" cy="1.5" rx="4.6" ry="4"/></g></defs><use href="#paw" x="14" y="12" transform="rotate(-20 14 12)"/><use href="#paw" x="30" y="30" transform="rotate(10 30 30)"/><use href="#paw" x="12" y="58" transform="rotate(-25 12 58)"/><use href="#paw" x="28" y="80" transform="rotate(5 28 80)"/><use href="#paw" x="10" y="106" transform="rotate(-30 10 106)"/><use href="#paw" x="30" y="128" transform="rotate(-5 30 128)"/><use href="#paw" x="22" y="152" transform="rotate(-35 22 152)"/><use href="#paw" x="48" y="166" transform="rotate(-60 48 166)"/><use href="#paw" x="66" y="178" transform="rotate(-75 66 178)"/></svg>
+                    <h1>ALAGALERTO</h1>
+                    <p class="hero-slogan">Alerta at Aksyon</p>
+                    <p>A community-powered animal reporting and rescue platform</p>
+                    <div class="cta-buttons">
+                        <a href="report.html" class="btn btn-pill" id="report-btn"><span class="pill-dot" aria-hidden="true">+</span>Report a Pet</a>
+                        <a href="track.html" class="btn btn-pill" id="track-btn"><span class="pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></span>Track a Report</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/dog-cat.jpg" alt="A tabby cat and a puppy resting together on the grass" width="900" height="900">
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="features" aria-labelledby="features-title">
+            <div class="container">
+                <h2 id="features-title" class="sr-only">How Alagalerto works</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+                        </div>
+                        <h3>Report</h3>
+                        <p>Report an animal in need. Send us the details.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        </div>
+                        <h3>Get Noticed</h3>
+                        <p>Verified volunteers can claim a report and help.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </div>
+                        <h3>Take Action</h3>
+                        <p>Provide help, medical care, food, or a safe place.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <h3>Results</h3>
+                        <p>Track the progress and know the result.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Second chance banner -->
+        <section class="second-hero">
+            <div class="banner">
+                <img src="images/cat-hero.jpg" alt="" class="background-image" width="1600" height="700" loading="lazy">
+                <div class="content">
+                    <h2>Every animal deserves a <strong>SECOND CHANCE</strong></h2>
+                    <a href="report.html" class="btn btn-pill btn-pill-lg" id="report-hero-btn">Report a Pet <span class="pill-arrow" aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest news (filled by script.js; stays hidden until there is a post) -->
+        <section class="home-news hidden" id="home-news" aria-labelledby="home-news-title">
+            <div class="container">
+                <div class="news-head">
+                    <h2 id="home-news-title" class="section-title">LATEST NEWS</h2>
+                    <a href="news.html" class="view-all">View all news <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="news-grid" id="home-news-grid"></div>
+            </div>
+        </section>
+
+        <!-- Volunteers -->
+        <section class="join-team">
+            <div class="container join-inner">
+                <h2 class="section-title">JOIN OUR TEAM!</h2>
+                <a href="compose.html?to=alagalerto%40gmail.com&amp;subject=Volunteer%20Application" class="btn btn-pill btn-pill-lg" id="apply-now-btn">Apply Now <span class="pill-arrow" aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-art">
+                <img src="images/about-pets.jpg" alt="" width="1100" height="647" loading="lazy">
+            </div>
+            <div class="footer-track">
+                <h3>TRACK A REPORT</h3>
+                <p>Enter your report number to see the latest updates</p>
+                <form class="track-form js-track-form" novalidate>
+                    <label for="footer-track-number" class="sr-only">Report number</label>
+                    <input type="text" id="footer-track-number" name="number" placeholder="e.g. AG-101726-25" autocomplete="off" required>
+                    <button type="submit" class="btn btn-primary">Track →</button>
+                </form>
+            </div>
+            <div class="contact-section">
+                <h3>CONTACT US</h3>
+                <ul class="contact-info">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span><span class="sr-only">Facebook:</span> Alagalerto PH</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg><span><span class="sr-only">Instagram:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg><span><span class="sr-only">Twitter:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><a href="mailto:alagalerto@gmail.com">alagalerto@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2026 ALAGALERTO · Alerta at Aksyon
+            <span class="photo-credit">Photos: Andrew S, engin akyurt &amp; Krista Mangulsone on <a href="https://unsplash.com/?utm_source=alagalerto&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

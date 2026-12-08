@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ALAGALERTO</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo" aria-label="ALAGALERTO home">
+                <img src="images/logo.jpg" alt="ALAGALERTO Logo" width="44" height="44">
+                <span class="logo-text">
+                    <span class="brand-name">ALAGALERTO</span>
+                    <span class="tagline">Animal Rescue and Reporting System</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-sub">
+                        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-track">Report Center <span class="caret" aria-hidden="true"></span></button>
+                        <ul class="sub-nav" id="sub-track">
+                            <li><a href="report.html">Report a Pet</a></li>
+                            <li><a href="track.html">Track a Report</a></li>
+                            <li><a href="compose.html">Send Email</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="account.html">Account <span class="nav-badge hidden" data-unread aria-label="unread messages"></span></a></li>
+                    <li class="hidden" data-staff><a href="admin.html">Dashboard</a></li>
+                </ul>
+                <div class="user-area" id="user-area">
+                    <a href="login.html" class="btn btn-secondary btn-sm" data-guest>Log in</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm" data-guest>Sign up</a>
+                    <div class="user-greeting hidden" data-auth>
+                        <a href="people.html" class="icon-link" aria-label="Find people" title="Find people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="icon-link-text">Find people</span></a>
+                        <a href="account.html" class="user-link">
+                            <span>Hi, <span data-user-first-name>there</span>!</span>
+                            <span class="avatar" data-user-initials aria-hidden="true"></span>
+                        </a>
+                        <button type="button" class="btn-link" data-logout>Log out</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page admin-page">
+            <div class="container">
+                <div class="page-header admin-header">
+                    <div>
+                        <h1 class="section-title">Dashboard</h1>
+                        <p class="section-intro">Review incoming reports, post updates and keep reporters informed.</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="refresh-reports">↻ Refresh</button>
+                </div>
+
+                <div id="admin-alert" role="alert"></div>
+
+                <div class="account-tabs" role="tablist" aria-label="Dashboard sections">
+                    <button type="button" class="tab active" role="tab" id="tab-reports" data-tab="reports" aria-controls="reports-panel" aria-selected="true">Reports</button>
+                    <button type="button" class="tab" role="tab" id="tab-news" data-tab="news" aria-controls="news-panel" aria-selected="false">News</button>
+                    <button type="button" class="tab hidden" role="tab" id="tab-users" data-tab="users" aria-controls="users-panel" aria-selected="false" data-admin-only>Users &amp; Roles</button>
+                </div>
+
+                <!-- Reports -->
+                <div id="reports-panel" class="tab-content active" role="tabpanel" aria-labelledby="tab-reports">
+                    <div class="stat-grid" id="stat-grid" aria-label="Reports by status"></div>
+
+                    <form class="admin-filters" id="report-filters" role="search" novalidate>
+                        <label for="filter-q" class="sr-only">Search reports</label>
+                        <input type="search" id="filter-q" name="q" placeholder="Search number, location, animal, reporter…" maxlength="100">
+                        <label for="filter-status" class="sr-only">Status</label>
+                        <select id="filter-status" name="status">
+                            <option value="">All statuses</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                    </form>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Report</th>
+                                    <th scope="col">Animal</th>
+                                    <th scope="col">Condition</th>
+                                    <th scope="col">Location</th>
+                                    <th scope="col">Reporter</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Reported</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="pager" id="report-pager">
+                        <button type="button" class="btn btn-secondary btn-sm" data-dir="-1">← Previous</button>
+                        <span class="pager-info" id="report-page-info"></span>
+                        <button type="button" class="btn btn-secondary btn-sm" data-dir="1">Next →</button>
+                    </div>
+                </div>
+
+                <!-- News -->
+                <div id="news-panel" class="tab-content" role="tabpanel" aria-labelledby="tab-news">
+                    <div class="inbox-head">
+                        <p class="text-muted">Published posts appear on the home page and the News page. Drafts are only visible here.</p>
+                        <button type="button" class="btn btn-primary btn-sm" id="new-post">+ New post</button>
+                    </div>
+                    <div class="table-wrap mt-1">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="news-rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Users (admins only) -->
+                <div id="users-panel" class="tab-content" role="tabpanel" aria-labelledby="tab-users">
+                    <p class="text-muted">Volunteers can see and update reports. Admins can also delete reports and manage roles.</p>
+                    <form class="admin-filters mt-1" id="user-filters" role="search" novalidate>
+                        <label for="user-q" class="sr-only">Search users</label>
+                        <input type="search" id="user-q" name="q" placeholder="Search name or email…" maxlength="100">
+                        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                    </form>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Verified</th>
+                                    <th scope="col">Reports</th>
+                                    <th scope="col">Joined</th>
+                                    <th scope="col">Role</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="pager" id="user-pager">
+                        <button type="button" class="btn btn-secondary btn-sm" data-dir="-1">← Previous</button>
+                        <span class="pager-info" id="user-page-info"></span>
+                        <button type="button" class="btn btn-secondary btn-sm" data-dir="1">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report details -->
+        <dialog id="report-dialog" class="report-dialog" aria-labelledby="dlg-title">
+            <div class="dialog-header">
+                <h2 id="dlg-title">Report <span data-d="report_number"></span></h2>
+                <button type="button" class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+            </div>
+            <div class="dialog-body">
+                <div class="dialog-grid">
+                    <div>
+                        <p><strong>Status:</strong> <span class="status-badge" data-d="status"></span></p>
+                        <p><strong>Animal:</strong> <span data-d="animal"></span></p>
+                        <p><strong>Age:</strong> <span data-d="animal_age"></span></p>
+                        <p><strong>Condition:</strong> <span data-d="condition"></span></p>
+                        <p><strong>Location:</strong> <span data-d="location"></span></p>
+                        <p><strong>Reported:</strong> <span data-d="created_at"></span></p>
+                        <h4 class="mt-2">Description</h4>
+                        <p class="report-description" data-d="description"></p>
+                        <div class="report-photos" id="dlg-photos"></div>
+                    </div>
+                    <div>
+                        <div class="reporter-box" id="dlg-reporter"></div>
+                        <h4 class="mt-2">Timeline</h4>
+                        <div id="dlg-timeline" class="mt-1"></div>
+                    </div>
+                </div>
+
+                <form id="update-form" class="update-form" novalidate>
+                    <h4>Post an update</h4>
+                    <div class="form-row mt-1">
+                        <div class="form-group">
+                            <label for="update-status">Status</label>
+                            <select id="update-status" name="status"></select>
+                        </div>
+                        <div class="form-group update-notify">
+                            <label class="checkbox">
+                                <input type="checkbox" id="update-notify" name="notify" checked>
+                                <span>Notify the reporter (their Inbox, plus email if set up)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="update-note">Note <span class="label-optional">(shown publicly on the Track page)</span></label>
+                        <textarea id="update-note" name="note" rows="3" maxlength="500" placeholder="e.g. Volunteer Ana picked up the dog and brought it to the vet."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="update-submit">Save Update</button>
+                        <a class="btn btn-secondary" id="dlg-track-link" href="track.html" target="_blank" rel="noopener">Public page ↗</a>
+                        <button type="button" class="btn btn-danger hidden" id="delete-report" data-admin-only>Delete report</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+
+        <!-- Write / edit a news post -->
+        <dialog id="news-dialog" class="report-dialog" aria-labelledby="news-dlg-title">
+            <div class="dialog-header">
+                <h2 id="news-dlg-title">New post</h2>
+                <button type="button" class="dialog-close" id="news-dialog-close" aria-label="Close">×</button>
+            </div>
+            <div class="dialog-body">
+                <div id="news-alert" role="alert"></div>
+                <form id="news-form" novalidate>
+                    <div class="form-group">
+                        <label for="news-title">Title</label>
+                        <input type="text" id="news-title" name="title" maxlength="120" placeholder="e.g. 12 dogs vaccinated at the San Roque drive" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="news-category">Category</label>
+                            <select id="news-category" name="category" required>
+                                <option value="">Choose a category</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="news-status">Visibility</label>
+                            <select id="news-status" name="status">
+                                <option value="published">Published (visible to everyone)</option>
+                                <option value="draft">Draft (only staff can see it)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="news-cover">Cover photo <span class="label-optional">(optional, up to 5 MB)</span></label>
+                        <input type="file" id="news-cover" name="cover" accept="image/jpeg,image/png,image/gif,image/webp">
+                        <div class="cover-preview hidden" id="news-cover-preview">
+                            <img alt="Current cover photo">
+                            <label class="checkbox"><input type="checkbox" id="news-remove-cover" name="remove_cover" value="1"><span>Remove this photo</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="news-body">Story</label>
+                        <textarea id="news-body" name="body" rows="9" maxlength="10000" placeholder="Write the full story. Leave a blank line between paragraphs." required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="news-save">Save</button>
+                        <button type="button" class="btn btn-secondary" id="news-cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-art">
+                <img src="images/about-pets.jpg" alt="" width="1100" height="647" loading="lazy">
+            </div>
+            <div class="footer-track">
+                <h3>TRACK A REPORT</h3>
+                <p>Enter your report number to see the latest updates</p>
+                <form class="track-form js-track-form" novalidate>
+                    <label for="footer-track-number" class="sr-only">Report number</label>
+                    <input type="text" id="footer-track-number" name="number" placeholder="e.g. AG-101726-25" autocomplete="off" required>
+                    <button type="submit" class="btn btn-primary">Track →</button>
+                </form>
+            </div>
+            <div class="contact-section">
+                <h3>CONTACT US</h3>
+                <ul class="contact-info">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span><span class="sr-only">Facebook:</span> Alagalerto PH</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg><span><span class="sr-only">Instagram:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg><span><span class="sr-only">Twitter:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><a href="mailto:alagalerto@gmail.com">alagalerto@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2026 ALAGALERTO · Alerta at Aksyon
+            <span class="photo-credit">Photos: Andrew S, engin akyurt &amp; Krista Mangulsone on <a href="https://unsplash.com/?utm_source=alagalerto&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

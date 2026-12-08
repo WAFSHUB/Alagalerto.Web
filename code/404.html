@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - ALAGALERTO</title>
+    <link rel="icon" href="/images/logo.jpg">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="notfound">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/index.html" class="logo" aria-label="ALAGALERTO home">
+                <img src="/images/logo.jpg" alt="ALAGALERTO Logo" width="44" height="44">
+                <span class="logo-text">
+                    <span class="brand-name">ALAGALERTO</span>
+                    <span class="tagline">Animal Rescue and Reporting System</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="/index.html">Home</a></li>
+                    <li class="has-sub">
+                        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-track">Report Center <span class="caret" aria-hidden="true"></span></button>
+                        <ul class="sub-nav" id="sub-track">
+                            <li><a href="/report.html">Report a Pet</a></li>
+                            <li><a href="/track.html">Track a Report</a></li>
+                            <li><a href="/compose.html">Send Email</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/account.html">Account <span class="nav-badge hidden" data-unread aria-label="unread messages"></span></a></li>
+                    <li class="hidden" data-staff><a href="/admin.html">Dashboard</a></li>
+                </ul>
+                <div class="user-area" id="user-area">
+                    <a href="/login.html" class="btn btn-secondary btn-sm" data-guest>Log in</a>
+                    <a href="/signup.html" class="btn btn-primary btn-sm" data-guest>Sign up</a>
+                    <div class="user-greeting hidden" data-auth>
+                        <a href="/people.html" class="icon-link" aria-label="Find people" title="Find people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="icon-link-text">Find people</span></a>
+                        <a href="/account.html" class="user-link">
+                            <span>Hi, <span data-user-first-name>there</span>!</span>
+                            <span class="avatar" data-user-initials aria-hidden="true"></span>
+                        </a>
+                        <button type="button" class="btn-link" data-logout>Log out</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="not-found">
+            <div class="container">
+                <h1>404</h1>
+                <h2>Page not found</h2>
+                <p class="text-muted mt-1">The page you're looking for doesn't exist or was moved.</p>
+                <div class="cta-buttons">
+                    <a href="/index.html" class="btn btn-primary">Go Home</a>
+                    <a href="/track.html" class="btn btn-secondary">Track a Report</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-art">
+                <img src="/images/about-pets.jpg" alt="" width="1100" height="647" loading="lazy">
+            </div>
+            <div class="footer-track">
+                <h3>TRACK A REPORT</h3>
+                <p>Enter your report number to see the latest updates</p>
+                <form class="track-form js-track-form" novalidate>
+                    <label for="footer-track-number" class="sr-only">Report number</label>
+                    <input type="text" id="footer-track-number" name="number" placeholder="e.g. AG-101726-25" autocomplete="off" required>
+                    <button type="submit" class="btn btn-primary">Track →</button>
+                </form>
+            </div>
+            <div class="contact-section">
+                <h3>CONTACT US</h3>
+                <ul class="contact-info">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span><span class="sr-only">Facebook:</span> Alagalerto PH</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg><span><span class="sr-only">Instagram:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg><span><span class="sr-only">Twitter:</span> alagalerto.ph</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><a href="mailto:alagalerto@gmail.com">alagalerto@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            © 2026 ALAGALERTO · Alerta at Aksyon
+            <span class="photo-credit">Photos: Andrew S, engin akyurt &amp; Krista Mangulsone on <a href="https://unsplash.com/?utm_source=alagalerto&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></span>
+        </div>
+    </footer>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>
